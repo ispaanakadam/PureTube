@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/styles.css?v=1.9.2" />
+  <link rel="stylesheet" href="/static/styles.css?v=2.0.0" />
 </head>
 <body data-platform="youtube" data-layout="auto">
   <div class="bg-glow bg-glow-1"></div>
@@ -24,27 +24,33 @@
   <main class="container">
     <header class="hero">
       <div class="hero-top-bar">
-        <div class="badge">
+        <div class="badge" id="hero-badge">
           <span class="badge-pulse"></span>
-          4'ü 1 Arada Medya Stüdyosu • Reklamsız &amp; Filigransız
+          <span id="hero-badge-text">4'ü 1 Arada Medya Stüdyosu • Reklamsız &amp; Filigransız</span>
         </div>
-        <div class="layout-switch" role="group" aria-label="Görünüm Modu">
-          <button type="button" class="layout-btn active" data-layout-mode="horizontal" title="Yatay Stüdyo Görünümü">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="2" y="5" width="20" height="14" rx="2"></rect>
-            </svg>
-            Yatay Mod
-          </button>
-          <button type="button" class="layout-btn" data-layout-mode="vertical" title="Dikey Mobil/Telefon Görünümü">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="6" y="2" width="12" height="20" rx="2"></rect>
-            </svg>
-            Dikey Mod
-          </button>
+        <div class="top-switches">
+          <div class="layout-switch" role="group" aria-label="Görünüm Modu">
+            <button type="button" class="layout-btn active" data-layout-mode="horizontal" title="Yatay Stüdyo Görünümü">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+              </svg>
+              <span id="layout-horizontal-label">Yatay Mod</span>
+            </button>
+            <button type="button" class="layout-btn" data-layout-mode="vertical" title="Dikey Mobil/Telefon Görünümü">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="6" y="2" width="12" height="20" rx="2"></rect>
+              </svg>
+              <span id="layout-vertical-label">Dikey Mod</span>
+            </button>
+          </div>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn active" data-lang="tr">TR</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
         </div>
       </div>
       <h1>Pure<span class="accent-text">Tube</span></h1>
-      <p class="subtitle">
+      <p class="subtitle" id="hero-subtitle">
         Platformunu seç, bağlantıyı yapıştır ve saniyeler içinde orijinal kalitede indir.
       </p>
     </header>
@@ -59,7 +65,7 @@
         </span>
         <span class="tab-text">
           <span class="tab-title">YouTube</span>
-          <span class="tab-sub">4K Video • Shorts • Liste</span>
+          <span class="tab-sub" id="tab-sub-youtube">4K Video • Shorts • Liste</span>
         </span>
       </button>
 
@@ -71,7 +77,7 @@
         </span>
         <span class="tab-text">
           <span class="tab-title">TikTok</span>
-          <span class="tab-sub">Filigransız HD • Ses</span>
+          <span class="tab-sub" id="tab-sub-tiktok">Filigransız HD • Ses</span>
         </span>
       </button>
 
@@ -83,7 +89,7 @@
         </span>
         <span class="tab-text">
           <span class="tab-title">Instagram</span>
-          <span class="tab-sub">Profil • Reels • Fotoğraf</span>
+          <span class="tab-sub" id="tab-sub-instagram">Profil • Reels • Fotoğraf</span>
         </span>
       </button>
 
@@ -95,7 +101,7 @@
         </span>
         <span class="tab-text">
           <span class="tab-title">X (Twitter)</span>
-          <span class="tab-sub">HD Video • MP3 Ses</span>
+          <span class="tab-sub" id="tab-sub-x">HD Video • MP3 Ses</span>
         </span>
       </button>
     </nav>
@@ -143,7 +149,7 @@
       </form>
 
       <div class="panel-hint-bar">
-        <span class="hint-label">Desteklenen Bağlantılar:</span>
+        <span class="hint-label" id="hint-label">Desteklenen Bağlantılar:</span>
         <span id="panel-url-hint" class="hint-examples">youtube.com/watch?v=... • youtu.be/... • youtube.com/shorts/...</span>
       </div>
 
@@ -217,20 +223,20 @@
     <!-- Son İndirilenler -->
     <section id="history-section" class="card history-card hidden">
       <div class="history-header">
-        <h3>Son İndirilenler</h3>
+        <h3 id="history-title">Son İndirilenler</h3>
         <button type="button" id="clear-history-btn" class="small-btn">Geçmişi Temizle</button>
       </div>
       <ul id="history-list" class="history-list"></ul>
     </section>
 
     <footer class="footer">
-      <p>PureTube &bull; YouTube, TikTok, Instagram ve X için yüksek hızlı medya stüdyosu.</p>
+      <p id="footer-text">PureTube &bull; YouTube, TikTok, Instagram ve X için yüksek hızlı medya stüdyosu.</p>
       <button type="button" id="native-update-btn" class="small-btn hidden" style="margin-top: 10px;">
         İndirme Motorunu Güncelle (yt-dlp)
       </button>
     </footer>
   </main>
 
-  <script src="/static/app.js?v=1.9.2"></script>
+  <script src="/static/app.js?v=2.0.0"></script>
 </body>
 </html>

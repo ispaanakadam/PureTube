@@ -147,7 +147,16 @@ body {
   transition: all 0.3s ease;
 }
 
-.layout-switch {
+.top-switches {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.layout-switch,
+.lang-switch {
   display: inline-flex;
   background: rgba(16, 20, 30, 0.85);
   border: 1px solid var(--border);
@@ -156,7 +165,8 @@ body {
   gap: 3px;
 }
 
-.layout-btn {
+.layout-btn,
+.lang-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -172,11 +182,18 @@ body {
   transition: all 0.18s ease;
 }
 
-.layout-btn:hover {
+.lang-btn {
+  padding: 5px 10px;
+  font-weight: 700;
+}
+
+.layout-btn:hover,
+.lang-btn:hover {
   color: var(--text);
 }
 
-.layout-btn.active {
+.layout-btn.active,
+.lang-btn.active {
   background: var(--btn-grad);
   color: #fff;
   box-shadow: 0 2px 10px -2px var(--accent-glow);

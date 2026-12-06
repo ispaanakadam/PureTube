@@ -44,6 +44,199 @@ const historySection = document.getElementById("history-section");
 const historyList = document.getElementById("history-list");
 const clearHistoryBtn = document.getElementById("clear-history-btn");
 
+const LANG_KEY = "puretube_lang";
+const I18N = {
+  tr: {
+    pageTitle: "PureTube — Medya İndirme Stüdyosu",
+    heroBadge: "4'ü 1 Arada Medya Stüdyosu • Reklamsız & Filigransız",
+    heroSubtitle: "Platformunu seç, bağlantıyı yapıştır ve saniyeler içinde orijinal kalitede indir.",
+    layoutHorizontal: "Yatay Mod",
+    layoutVertical: "Dikey Mod",
+    paste: "Yapıştır",
+    analyze: "Analiz Et",
+    hintLabel: "Desteklenen Bağlantılar:",
+    formatMp4: "MP4 (Video)",
+    formatMp3: "MP3 (Ses)",
+    formatJpg: "JPG (Fotoğraf)",
+    startDownload: "İndirmeyi Başlat",
+    preparing: "Hazırlanıyor...",
+    selectPpOnly: "Sadece PP Seç",
+    selectAll: "Tümünü Seç",
+    clear: "Temizle",
+    historyTitle: "Son İndirilenler",
+    clearHistory: "Geçmişi Temizle",
+    footer: "PureTube • YouTube, TikTok, Instagram ve X için yüksek hızlı medya stüdyosu.",
+    nativeUpdate: "İndirme Motorunu Güncelle (yt-dlp)",
+    nativeUpdating: "Motor Güncelleniyor...",
+    tabSubs: {
+      youtube: "4K Video • Shorts • Liste",
+      tiktok: "Filigransız HD • Ses",
+      instagram: "Profil • Reels • Fotoğraf",
+      x: "HD Video • MP3 Ses",
+    },
+    platforms: {
+      youtube: {
+        kicker: "YOUTUBE STÜDYOSU",
+        title: "YouTube İndirme Paneli",
+        desc: "Video, Shorts ve oynatma listelerini 4K MP4 veya 320kbps MP3 olarak indir.",
+        placeholder: "YouTube video, Shorts veya oynatma listesi linkini yapıştır...",
+        badges: ["Video & Shorts", "Playlist (ZIP)", "MP4 / MP3"],
+      },
+      tiktok: {
+        kicker: "TIKTOK STÜDYOSU",
+        title: "TikTok İndirme Paneli",
+        desc: "TikTok videolarını filigransız HD MP4 veya orijinal MP3 ses olarak indir.",
+        placeholder: "TikTok video linkini yapıştır (örn. tiktok.com/@kullanici/video/...)...",
+        badges: ["Filigransız MP4", "AAC Ses Senkronu", "Kısa Link Desteği"],
+      },
+      instagram: {
+        kicker: "INSTAGRAM STÜDYOSU",
+        title: "Instagram İndirme Paneli",
+        desc: "Instagram profillerini (PP + gönderiler), Reels videolarını, fotoğrafları ve karuselleri indir.",
+        placeholder: "Instagram profil (@kullanici / link), Reels veya gönderi linkini yapıştır...",
+        badges: ["Profil & PP", "Reels MP4", "Fotoğraf & Karusel"],
+      },
+      x: {
+        kicker: "X (TWITTER) STÜDYOSU",
+        title: "X (Twitter) İndirme Paneli",
+        desc: "X (Twitter) gönderilerindeki videoları HD MP4 veya MP3 olarak indir.",
+        placeholder: "X (Twitter) gönderi linkini yapıştır (örn. x.com/kullanici/status/...)...",
+        badges: ["HD MP4 Video", "MP3 Ses", "x.com & twitter.com"],
+      },
+    },
+    origJpg: "Orijinal Kalite (JPG)",
+    bestQuality: "En İyi Kalite (Otomatik)",
+    bestShort: "En İyi",
+    selectedItems: (c, t) => `${c} / ${t} öğe seçildi`,
+    pillPhoto: (p) => `${p} • Fotoğraf`,
+    pillProfilePhoto: (p) => `${p} • Profil Fotoğrafı`,
+    pillPlaylist: (p, n) => `${p} • Oynatma Listesi • ${n} Öğe`,
+    pillProfilePack: (p, n) => `${p} • Profil Paketi • ${n} Öğe`,
+    pillSingleVideo: (p) => `${p} • Tekli Video`,
+    badgeCount: (n) => `${n} öğe`,
+    badgeProfileCount: (n) => `Profil • ${n} öğe`,
+    status: {
+      queued: "Sırada bekleniyor...",
+      downloading: "İndiriliyor...",
+      processing: "Ses/Video birleştiriliyor...",
+      zipping: "ZIP arşivi oluşturuluyor...",
+      completed: "İndirme tamamlandı!",
+      error: "Hata oluştu",
+      default: "İşleniyor...",
+    },
+    statsMeta: (spd, eta) => `Hız: ${spd} • Kalan: ${eta}`,
+    etaMinSec: (m, s) => `${m}d ${s}s`,
+    etaSec: (s) => `${s}s`,
+    errInvalidUrl: (name) => `Lütfen geçerli bir ${name} bağlantısı girin.`,
+    errClipboard: "Pano izni verilemedi, linki Ctrl+V ile yapıştırabilirsin.",
+    errSelectOne: "Lütfen en az bir öğe seç.",
+    errAnalyze: "Video analiz edilemedi.",
+    errDownloadStart: "İndirme başlatılamadı.",
+    errStatus: "Durum alınamadı.",
+    errDownloadFail: "İndirme başarısız oldu.",
+    startingDownload: "İndirme başlatılıyor...",
+    itemProgress: (cur, tot) => `${cur} / ${tot} öğe`,
+  },
+  en: {
+    pageTitle: "PureTube — Media Download Studio",
+    heroBadge: "4-in-1 Media Studio • Ad-Free & No Watermark",
+    heroSubtitle: "Pick your platform, paste the link, and download in original quality within seconds.",
+    layoutHorizontal: "Horizontal",
+    layoutVertical: "Vertical",
+    paste: "Paste",
+    analyze: "Analyze",
+    hintLabel: "Supported Links:",
+    formatMp4: "MP4 (Video)",
+    formatMp3: "MP3 (Audio)",
+    formatJpg: "JPG (Photo)",
+    startDownload: "Start Download",
+    preparing: "Preparing...",
+    selectPpOnly: "Select PP Only",
+    selectAll: "Select All",
+    clear: "Clear",
+    historyTitle: "Recent Downloads",
+    clearHistory: "Clear History",
+    footer: "PureTube • High-speed media studio for YouTube, TikTok, Instagram & X.",
+    nativeUpdate: "Update Download Engine (yt-dlp)",
+    nativeUpdating: "Updating Engine...",
+    tabSubs: {
+      youtube: "4K Video • Shorts • List",
+      tiktok: "No Watermark HD • Audio",
+      instagram: "Profile • Reels • Photo",
+      x: "HD Video • MP3 Audio",
+    },
+    platforms: {
+      youtube: {
+        kicker: "YOUTUBE STUDIO",
+        title: "YouTube Download Panel",
+        desc: "Download videos, Shorts, and playlists in up to 4K MP4 or 320kbps MP3.",
+        placeholder: "Paste YouTube video, Shorts, or playlist link...",
+        badges: ["Video & Shorts", "Playlist (ZIP)", "MP4 / MP3"],
+      },
+      tiktok: {
+        kicker: "TIKTOK STUDIO",
+        title: "TikTok Download Panel",
+        desc: "Download TikTok videos without watermark in HD MP4 or MP3 audio.",
+        placeholder: "Paste TikTok video link (e.g. tiktok.com/@user/video/...)...",
+        badges: ["No-Watermark MP4", "AAC Audio Sync", "Short Links"],
+      },
+      instagram: {
+        kicker: "INSTAGRAM STUDIO",
+        title: "Instagram Download Panel",
+        desc: "Download Instagram profiles (HD PP + posts), Reels, photos, and carousels.",
+        placeholder: "Paste Instagram profile (@user / link), Reels, or post link...",
+        badges: ["Profile & HD PP", "Reels MP4", "Photo & Carousel"],
+      },
+      x: {
+        kicker: "X (TWITTER) STUDIO",
+        title: "X (Twitter) Download Panel",
+        desc: "Download videos from X (Twitter) posts in HD MP4 or MP3.",
+        placeholder: "Paste X (Twitter) post link (e.g. x.com/user/status/...)...",
+        badges: ["HD MP4 Video", "MP3 Audio", "x.com & twitter.com"],
+      },
+    },
+    origJpg: "Original Quality (JPG)",
+    bestQuality: "Best Quality (Auto)",
+    bestShort: "Best",
+    selectedItems: (c, t) => `${c} / ${t} items selected`,
+    pillPhoto: (p) => `${p} • Photo`,
+    pillProfilePhoto: (p) => `${p} • Profile Picture`,
+    pillPlaylist: (p, n) => `${p} • Playlist • ${n} Items`,
+    pillProfilePack: (p, n) => `${p} • Profile Pack • ${n} Items`,
+    pillSingleVideo: (p) => `${p} • Single Video`,
+    badgeCount: (n) => `${n} items`,
+    badgeProfileCount: (n) => `Profile • ${n} items`,
+    status: {
+      queued: "Queued...",
+      downloading: "Downloading...",
+      processing: "Merging audio & video...",
+      zipping: "Creating ZIP archive...",
+      completed: "Download completed!",
+      error: "An error occurred",
+      default: "Processing...",
+    },
+    statsMeta: (spd, eta) => `Speed: ${spd} • ETA: ${eta}`,
+    etaMinSec: (m, s) => `${m}m ${s}s`,
+    etaSec: (s) => `${s}s`,
+    errInvalidUrl: (name) => `Please enter a valid ${name} link.`,
+    errClipboard: "Clipboard permission denied. Use Ctrl+V to paste.",
+    errSelectOne: "Please select at least one item.",
+    errAnalyze: "Could not analyze media.",
+    errDownloadStart: "Could not start download.",
+    errStatus: "Could not fetch status.",
+    errDownloadFail: "Download failed.",
+    startingDownload: "Starting download...",
+    itemProgress: (cur, tot) => `${cur} / ${tot} items`,
+  },
+};
+
+let currentLang = localStorage.getItem(LANG_KEY) || (navigator.language?.toLowerCase().startsWith("tr") ? "tr" : "en");
+if (!I18N[currentLang]) currentLang = "tr";
+
+function t() {
+  return I18N[currentLang];
+}
+
 const PLATFORM_CONFIG = {
   youtube: {
     name: "YouTube",
@@ -130,14 +323,15 @@ function selectPlatform(platformKey, clearUrl = false) {
     tab.setAttribute("aria-selected", isActive ? "true" : "false");
   });
 
-  if (panelKicker) panelKicker.textContent = cfg.kicker;
-  panelTitle.textContent = cfg.title;
-  panelDesc.textContent = cfg.desc;
-  urlInput.placeholder = cfg.placeholder;
+  const pI18n = t().platforms[platformKey];
+  if (panelKicker) panelKicker.textContent = pI18n.kicker;
+  panelTitle.textContent = pI18n.title;
+  panelDesc.textContent = pI18n.desc;
+  urlInput.placeholder = pI18n.placeholder;
   if (panelUrlHint) panelUrlHint.textContent = cfg.hint;
 
   panelBadges.innerHTML = "";
-  cfg.badges.forEach((label) => {
+  pI18n.badges.forEach((label) => {
     const span = document.createElement("span");
     span.className = "panel-chip";
     span.textContent = label;
@@ -180,12 +374,12 @@ function proxyThumb(url) {
 
 function formatQualityLabel(q, format) {
   if (format === "jpg") {
-    return "Orijinal Kalite (JPG)";
+    return t().origJpg;
   }
   if (format === "mp3") {
     return `${q} kbps MP3`;
   }
-  if (q === "best") return "En İyi Kalite (Otomatik)";
+  if (q === "best") return t().bestQuality;
   if (q === "2160") return "2160p (4K)";
   if (q === "1440") return "1440p (2K)";
   if (q === "1080") return "1080p (Full HD)";
@@ -219,7 +413,7 @@ function populateQualities() {
 function updatePlaylistCount() {
   const checked = playlistItemsEl.querySelectorAll('input[type="checkbox"]:checked');
   const total = playlistItemsEl.querySelectorAll('input[type="checkbox"]').length;
-  playlistCountText.textContent = `${checked.length} / ${total} video seçildi`;
+  playlistCountText.textContent = t().selectedItems(checked.length, total);
   downloadBtn.disabled = checked.length === 0;
 }
 
@@ -303,8 +497,8 @@ function renderInfo(data) {
     jpgBtn.classList.add("active");
     currentFormat = "jpg";
     mediaTypePill.textContent = data.is_profile
-      ? `${platformName} • Profil Fotoğrafı`
-      : `${platformName} • Fotoğraf`;
+      ? t().pillProfilePhoto(platformName)
+      : t().pillPhoto(platformName);
     mediaDuration.textContent = "JPG";
     playlistContainer.classList.add("hidden");
     playlistItemsEl.innerHTML = "";
@@ -320,13 +514,15 @@ function renderInfo(data) {
     }
     if (data.is_playlist) {
       mediaTypePill.textContent = data.is_profile
-        ? `${platformName} • Profil Paketi • ${data.count} Öğe`
-        : `${platformName} • Oynatma Listesi • ${data.count} Öğe`;
-      mediaDuration.textContent = data.is_profile ? `Profil • ${data.count} öğe` : `${data.count} öğe`;
+        ? t().pillProfilePack(platformName, data.count)
+        : t().pillPlaylist(platformName, data.count);
+      mediaDuration.textContent = data.is_profile
+        ? t().badgeProfileCount(data.count)
+        : t().badgeCount(data.count);
       playlistContainer.classList.remove("hidden");
       renderPlaylist(data.entries || []);
     } else {
-      mediaTypePill.textContent = `${platformName} • Tekli Video`;
+      mediaTypePill.textContent = t().pillSingleVideo(platformName);
       mediaDuration.textContent = data.duration_text || "0:00";
       playlistContainer.classList.add("hidden");
       playlistItemsEl.innerHTML = "";
@@ -349,26 +545,11 @@ function formatEta(seconds) {
   if (seconds === null || seconds === undefined || seconds < 0) return "-";
   const mins = Math.floor(seconds / 60);
   const secs = Math.floor(seconds % 60);
-  return mins > 0 ? `${mins}d ${secs}s` : `${secs}s`;
+  return mins > 0 ? t().etaMinSec(mins, secs) : t().etaSec(secs);
 }
 
 function statusLabel(status) {
-  switch (status) {
-    case "queued":
-      return "Sırada bekleniyor...";
-    case "downloading":
-      return "İndiriliyor...";
-    case "processing":
-      return "Ses/Video birleştiriliyor...";
-    case "zipping":
-      return "ZIP arşivi oluşturuluyor...";
-    case "completed":
-      return "İndirme tamamlandı!";
-    case "error":
-      return "Hata oluştu";
-    default:
-      return "İşleniyor...";
-  }
+  return t().status[status] || t().status.default;
 }
 
 function addHistory(title, format, quality) {
@@ -379,8 +560,11 @@ function addHistory(title, format, quality) {
     platform: platformName,
     title,
     format: format.toUpperCase(),
-    quality: format === "mp3" ? `${quality}kbps` : quality === "best" ? "En İyi" : `${quality}p`,
-    time: new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }),
+    quality: format === "mp3" ? `${quality}kbps` : quality === "best" ? t().bestShort : `${quality}p`,
+    time: new Date().toLocaleTimeString(currentLang === "en" ? "en-US" : "tr-TR", {
+      hour: "2-digit",
+      minute: "2-digit",
+    }),
   });
   localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(0, 12)));
   renderHistory();
@@ -420,7 +604,7 @@ async function pollJob(jobId) {
     try {
       const res = await fetch(`/api/status/${jobId}`);
       const data = await res.json();
-      if (!res.ok) throw new Error(data.detail || "Durum alınamadı.");
+      if (!res.ok) throw new Error(data.detail || t().errStatus);
 
       progressStatus.textContent = statusLabel(data.status);
       progressTitle.textContent = data.current_title || currentInfo?.title || "";
@@ -428,9 +612,9 @@ async function pollJob(jobId) {
       progressPercent.textContent = `${pct.toFixed(0)}%`;
       progressBar.style.width = `${pct}%`;
 
-      progressStats.textContent = `Hız: ${formatSpeed(data.speed)} • Kalan: ${formatEta(data.eta)}`;
+      progressStats.textContent = t().statsMeta(formatSpeed(data.speed), formatEta(data.eta));
       progressItemsCount.textContent =
-        data.total_items > 1 ? `${data.current_item} / ${data.total_items} video` : "";
+        data.total_items > 1 ? t().itemProgress(data.current_item, data.total_items) : "";
 
       if (data.status === "completed") {
         if (completedTriggered) return;
@@ -447,7 +631,7 @@ async function pollJob(jobId) {
         clearInterval(pollTimer);
         pollTimer = null;
         downloadBtn.disabled = false;
-        showError(data.error || "İndirme başarısız oldu.");
+        showError(data.error || t().errDownloadFail);
       }
     } catch (err) {
       clearInterval(pollTimer);
@@ -489,7 +673,7 @@ pasteBtn.addEventListener("click", async () => {
       urlInput.focus();
     }
   } catch {
-    showError("Pano izni verilemedi, linki Ctrl+V ile yapıştırabilirsin.");
+    showError(t().errClipboard);
   }
 });
 
@@ -534,7 +718,7 @@ analyzeForm.addEventListener("submit", async (e) => {
 
   const detected = detectPlatformFromUrl(url);
   if (!detected) {
-    showError(`Lütfen geçerli bir ${PLATFORM_CONFIG[activePlatform].name} bağlantısı girin.`);
+    showError(t().errInvalidUrl(PLATFORM_CONFIG[activePlatform].name));
     return;
   }
   if (detected !== activePlatform) {
@@ -556,7 +740,7 @@ analyzeForm.addEventListener("submit", async (e) => {
       body: JSON.stringify({ url }),
     });
     const data = await res.json();
-    if (!res.ok) throw new Error(data.detail || "Video analiz edilemedi.");
+    if (!res.ok) throw new Error(data.detail || t().errAnalyze);
     renderInfo(data);
   } catch (err) {
     showError(err.message);
@@ -575,7 +759,7 @@ downloadBtn.addEventListener("click", async () => {
       playlistItemsEl.querySelectorAll('input[type="checkbox"]:checked')
     ).map((cb) => cb.value);
     if (selectedUrls.length === 0) {
-      showError("Lütfen en az bir video seç.");
+      showError(t().errSelectOne);
       return;
     }
   }
@@ -586,9 +770,9 @@ downloadBtn.addEventListener("click", async () => {
     progressSection.classList.remove("hidden");
     progressBar.style.width = "0%";
     progressPercent.textContent = "0%";
-    progressStatus.textContent = "İndirme başlatılıyor...";
+    progressStatus.textContent = t().startingDownload;
     progressTitle.textContent = currentInfo.title || "";
-    progressStats.textContent = "Kalan: -";
+    progressStats.textContent = "-";
     progressItemsCount.textContent = "";
 
     window.NativeAndroid.startDownload(
@@ -611,7 +795,7 @@ downloadBtn.addEventListener("click", async () => {
   if (isSingleItem && isPhotoDownload) {
     downloadBtn.disabled = true;
     const origText = downloadBtn.textContent;
-    downloadBtn.textContent = "Hazırlanıyor...";
+    downloadBtn.textContent = t().preparing;
 
     try {
       const res = await fetch("/api/prepare-direct", {
@@ -624,10 +808,10 @@ downloadBtn.addEventListener("click", async () => {
         }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.detail || "İndirme başlatılamadı.");
+      if (!res.ok) throw new Error(data.detail || t().errDownloadStart);
 
       progressSection.classList.add("hidden");
-      addHistory(currentInfo.title || "Fotoğraf", "jpg", qualitySelect.value);
+      addHistory(currentInfo.title || "Photo", "jpg", qualitySelect.value);
       window.location.assign(data.stream_url);
     } catch (err) {
       showError(err.message);
@@ -644,7 +828,7 @@ downloadBtn.addEventListener("click", async () => {
   progressSection.classList.remove("hidden");
   progressBar.style.width = "0%";
   progressPercent.textContent = "0%";
-  progressStatus.textContent = "İndirme başlatılıyor...";
+  progressStatus.textContent = t().startingDownload;
   progressTitle.textContent = currentInfo.title || "";
 
   try {
@@ -660,7 +844,7 @@ downloadBtn.addEventListener("click", async () => {
       }),
     });
     const data = await res.json();
-    if (!res.ok) throw new Error(data.detail || "İndirme başlatılamadı.");
+    if (!res.ok) throw new Error(data.detail || t().errDownloadStart);
     await pollJob(data.job_id);
   } catch (err) {
     downloadBtn.disabled = false;
@@ -678,7 +862,7 @@ if (window.NativeAndroid && nativeUpdateBtn) {
   nativeUpdateBtn.classList.remove("hidden");
   nativeUpdateBtn.addEventListener("click", () => {
     nativeUpdateBtn.disabled = true;
-    nativeUpdateBtn.textContent = "Motor Güncelleniyor...";
+    nativeUpdateBtn.textContent = t().nativeUpdating;
     window.NativeAndroid.updateEngine();
   });
 }
@@ -686,7 +870,7 @@ if (window.NativeAndroid && nativeUpdateBtn) {
 window.onNativeEngineUpdated = (msg) => {
   if (nativeUpdateBtn) {
     nativeUpdateBtn.disabled = false;
-    nativeUpdateBtn.textContent = "İndirme Motorunu Güncelle (yt-dlp)";
+    nativeUpdateBtn.textContent = t().nativeUpdate;
   }
   alert(msg);
 };
@@ -759,4 +943,71 @@ if (savedLayout) {
   applyLayoutMode(window.innerWidth <= 720 ? "vertical" : "horizontal", false);
 }
 
+const langBtns = document.querySelectorAll(".lang-btn");
+
+function applyLanguage(lang) {
+  currentLang = I18N[lang] ? lang : "tr";
+  localStorage.setItem(LANG_KEY, currentLang);
+  document.documentElement.lang = currentLang;
+  const d = t();
+
+  document.title = d.pageTitle;
+  const heroBadgeText = document.getElementById("hero-badge-text");
+  const heroSubtitle = document.getElementById("hero-subtitle");
+  const layoutH = document.getElementById("layout-horizontal-label");
+  const layoutV = document.getElementById("layout-vertical-label");
+  const hintLabel = document.getElementById("hint-label");
+  const historyTitle = document.getElementById("history-title");
+  const footerText = document.getElementById("footer-text");
+  const analyzeBtnText = analyzeBtn.querySelector(".btn-text");
+
+  if (heroBadgeText) heroBadgeText.textContent = d.heroBadge;
+  if (heroSubtitle) heroSubtitle.textContent = d.heroSubtitle;
+  if (layoutH) layoutH.textContent = d.layoutHorizontal;
+  if (layoutV) layoutV.textContent = d.layoutVertical;
+  pasteBtn.textContent = d.paste;
+  if (analyzeBtnText) analyzeBtnText.textContent = d.analyze;
+  if (hintLabel) hintLabel.textContent = d.hintLabel;
+  if (historyTitle) historyTitle.textContent = d.historyTitle;
+  clearHistoryBtn.textContent = d.clearHistory;
+  if (footerText) footerText.textContent = d.footer;
+  if (nativeUpdateBtn && !nativeUpdateBtn.disabled) {
+    nativeUpdateBtn.textContent = d.nativeUpdate;
+  }
+
+  for (const [key, subText] of Object.entries(d.tabSubs)) {
+    const el = document.getElementById(`tab-sub-${key}`);
+    if (el) el.textContent = subText;
+  }
+
+  const mp4Btn = document.querySelector('[data-format="mp4"]');
+  const mp3Btn = document.querySelector('[data-format="mp3"]');
+  const jpgBtn = document.getElementById("jpg-format-btn");
+  if (mp4Btn) mp4Btn.textContent = d.formatMp4;
+  if (mp3Btn) mp3Btn.textContent = d.formatMp3;
+  if (jpgBtn) jpgBtn.textContent = d.formatJpg;
+  if (!downloadBtn.disabled || currentInfo) {
+    downloadBtn.textContent = d.startDownload;
+  }
+  if (selectPpBtn) selectPpBtn.textContent = d.selectPpOnly;
+  selectAllBtn.textContent = d.selectAll;
+  deselectAllBtn.textContent = d.clear;
+
+  langBtns.forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.lang === currentLang);
+  });
+
+  selectPlatform(activePlatform, false);
+  if (currentInfo && !resultSection.classList.contains("hidden")) {
+    renderInfo(currentInfo);
+  }
+}
+
+langBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    applyLanguage(btn.dataset.lang);
+  });
+});
+
+applyLanguage(currentLang);
 renderHistory();
