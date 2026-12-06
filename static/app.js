@@ -87,6 +87,7 @@ const I18N = {
         title: "TikTok İndirme Paneli",
         desc: "TikTok videolarını filigransız HD MP4 veya orijinal MP3 ses olarak indir.",
         placeholder: "TikTok video linkini yapıştır (örn. tiktok.com/@kullanici/video/...)...",
+        hint: "tiktok.com/@kullanici/video/... • vm.tiktok.com/... • vt.tiktok.com/...",
         badges: ["Filigransız MP4", "AAC Ses Senkronu", "Kısa Link Desteği"],
       },
       instagram: {
@@ -94,6 +95,7 @@ const I18N = {
         title: "Instagram İndirme Paneli",
         desc: "Instagram profillerini (PP + gönderiler), Reels videolarını, fotoğrafları ve karuselleri indir.",
         placeholder: "Instagram profil (@kullanici / link), Reels veya gönderi linkini yapıştır...",
+        hint: "instagram.com/kullanici • @kullanici • instagram.com/reel/... • instagram.com/p/...",
         badges: ["Profil & PP", "Reels MP4", "Fotoğraf & Karusel"],
       },
       x: {
@@ -101,6 +103,7 @@ const I18N = {
         title: "X (Twitter) İndirme Paneli",
         desc: "X (Twitter) gönderilerindeki videoları HD MP4 veya MP3 olarak indir.",
         placeholder: "X (Twitter) gönderi linkini yapıştır (örn. x.com/kullanici/status/...)...",
+        hint: "x.com/kullanici/status/... • twitter.com/kullanici/status/...",
         badges: ["HD MP4 Video", "MP3 Ses", "x.com & twitter.com"],
       },
     },
@@ -171,6 +174,7 @@ const I18N = {
         title: "YouTube Download Panel",
         desc: "Download videos, Shorts, and playlists in up to 4K MP4 or 320kbps MP3.",
         placeholder: "Paste YouTube video, Shorts, or playlist link...",
+        hint: "youtube.com/watch?v=... • youtu.be/... • youtube.com/shorts/...",
         badges: ["Video & Shorts", "Playlist (ZIP)", "MP4 / MP3"],
       },
       tiktok: {
@@ -178,6 +182,7 @@ const I18N = {
         title: "TikTok Download Panel",
         desc: "Download TikTok videos without watermark in HD MP4 or MP3 audio.",
         placeholder: "Paste TikTok video link (e.g. tiktok.com/@user/video/...)...",
+        hint: "tiktok.com/@user/video/... • vm.tiktok.com/... • vt.tiktok.com/...",
         badges: ["No-Watermark MP4", "AAC Audio Sync", "Short Links"],
       },
       instagram: {
@@ -185,6 +190,7 @@ const I18N = {
         title: "Instagram Download Panel",
         desc: "Download Instagram profiles (HD PP + posts), Reels, photos, and carousels.",
         placeholder: "Paste Instagram profile (@user / link), Reels, or post link...",
+        hint: "instagram.com/username • @username • instagram.com/reel/... • instagram.com/p/...",
         badges: ["Profile & HD PP", "Reels MP4", "Photo & Carousel"],
       },
       x: {
@@ -192,6 +198,7 @@ const I18N = {
         title: "X (Twitter) Download Panel",
         desc: "Download videos from X (Twitter) posts in HD MP4 or MP3.",
         placeholder: "Paste X (Twitter) post link (e.g. x.com/user/status/...)...",
+        hint: "x.com/user/status/... • twitter.com/user/status/...",
         badges: ["HD MP4 Video", "MP3 Audio", "x.com & twitter.com"],
       },
     },
@@ -230,8 +237,8 @@ const I18N = {
   },
 };
 
-let currentLang = localStorage.getItem(LANG_KEY) || (navigator.language?.toLowerCase().startsWith("tr") ? "tr" : "en");
-if (!I18N[currentLang]) currentLang = "tr";
+let currentLang = localStorage.getItem(LANG_KEY) || "en";
+if (!I18N[currentLang]) currentLang = "en";
 
 function t() {
   return I18N[currentLang];
@@ -328,7 +335,7 @@ function selectPlatform(platformKey, clearUrl = false) {
   panelTitle.textContent = pI18n.title;
   panelDesc.textContent = pI18n.desc;
   urlInput.placeholder = pI18n.placeholder;
-  if (panelUrlHint) panelUrlHint.textContent = cfg.hint;
+  if (panelUrlHint) panelUrlHint.textContent = pI18n.hint || cfg.hint;
 
   panelBadges.innerHTML = "";
   pI18n.badges.forEach((label) => {
