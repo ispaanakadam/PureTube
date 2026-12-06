@@ -34,6 +34,14 @@ if not exist ".venv\Scripts\python.exe" (
     echo.
 )
 
+netstat -ano | findstr ":8000 " | findstr "LISTENING" >nul 2>&1
+if not errorlevel 1 (
+    echo [PureTube] Sunucu zaten 8000 portunda calisiyor! Tarayici aciliyor...
+    start "" http://127.0.0.1:8000
+    pause
+    exit /b 0
+)
+
 echo PureTube (PC + Mobil Tek Sunucu) baslatiliyor...
 echo.
 echo   Bilgisayar : http://127.0.0.1:8000
