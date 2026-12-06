@@ -1,0 +1,17 @@
+{
+  "name": "PureTube — Reklamsız Medya İndirici",
+  "short_name": "PureTube",
+  "description": "YouTube, TikTok ve X videolarını reklamsız MP4/MP3 olarak indir.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
+  "icons": [
+    {
+      "src": "/static/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

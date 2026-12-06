@@ -1,0 +1,29 @@
+# Python & Virtual Environment
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# İndirilen Geçici Medya Dosyaları
+downloads/
+
+# Android Build & Local SDK Yolu (100 MB+ APK dosyaları GitHub Releases üzerinden paylaşılmalıdır)
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+# static/ klasöründen build sırasında otomatik kopyalanır (syncWebAssets)
+android/app/src/main/assets/web/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

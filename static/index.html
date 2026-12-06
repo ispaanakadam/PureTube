@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090b10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PureTube" />
+  <link rel="manifest" href="/static/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg" />
+  <link rel="apple-touch-icon" href="/static/icon.svg" />
+  <title>PureTube — Medya İndirme Stüdyosu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css?v=1.9.2" />
+</head>
+<body data-platform="youtube" data-layout="auto">
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-grid"></div>
+
+  <main class="container">
+    <header class="hero">
+      <div class="hero-top-bar">
+        <div class="badge">
+          <span class="badge-pulse"></span>
+          4'ü 1 Arada Medya Stüdyosu • Reklamsız &amp; Filigransız
+        </div>
+        <div class="layout-switch" role="group" aria-label="Görünüm Modu">
+          <button type="button" class="layout-btn active" data-layout-mode="horizontal" title="Yatay Stüdyo Görünümü">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+            </svg>
+            Yatay Mod
+          </button>
+          <button type="button" class="layout-btn" data-layout-mode="vertical" title="Dikey Mobil/Telefon Görünümü">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="6" y="2" width="12" height="20" rx="2"></rect>
+            </svg>
+            Dikey Mod
+          </button>
+        </div>
+      </div>
+      <h1>Pure<span class="accent-text">Tube</span></h1>
+      <p class="subtitle">
+        Platformunu seç, bağlantıyı yapıştır ve saniyeler içinde orijinal kalitede indir.
+      </p>
+    </header>
+
+    <!-- Platform Seçici Kartları -->
+    <nav class="platform-tabs" aria-label="Platform Seçimi">
+      <button type="button" class="platform-tab active" data-platform="youtube" aria-selected="true">
+        <span class="tab-icon-wrap youtube-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+        </span>
+        <span class="tab-text">
+          <span class="tab-title">YouTube</span>
+          <span class="tab-sub">4K Video • Shorts • Liste</span>
+        </span>
+      </button>
+
+      <button type="button" class="platform-tab" data-platform="tiktok" aria-selected="false">
+        <span class="tab-icon-wrap tiktok-icon">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+          </svg>
+        </span>
+        <span class="tab-text">
+          <span class="tab-title">TikTok</span>
+          <span class="tab-sub">Filigransız HD • Ses</span>
+        </span>
+      </button>
+
+      <button type="button" class="platform-tab" data-platform="instagram" aria-selected="false">
+        <span class="tab-icon-wrap instagram-icon">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </span>
+        <span class="tab-text">
+          <span class="tab-title">Instagram</span>
+          <span class="tab-sub">Profil • Reels • Fotoğraf</span>
+        </span>
+      </button>
+
+      <button type="button" class="platform-tab" data-platform="x" aria-selected="false">
+        <span class="tab-icon-wrap x-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </span>
+        <span class="tab-text">
+          <span class="tab-title">X (Twitter)</span>
+          <span class="tab-sub">HD Video • MP3 Ses</span>
+        </span>
+      </button>
+    </nav>
+
+    <!-- Aktif Platform Stüdyo Kartı -->
+    <section class="card search-card">
+      <div class="panel-banner">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <span id="panel-kicker" class="panel-kicker">YOUTUBE STÜDYOSU</span>
+            <h2 id="panel-title" class="panel-title">YouTube İndirme Paneli</h2>
+            <p id="panel-desc" class="panel-desc">Video, Shorts ve oynatma listelerini 4K MP4 veya 320kbps MP3 olarak indir.</p>
+          </div>
+          <div id="panel-badges" class="panel-badges">
+            <span class="panel-chip">Video &amp; Shorts</span>
+            <span class="panel-chip">Playlist (ZIP)</span>
+            <span class="panel-chip">MP4 / MP3</span>
+          </div>
+        </div>
+      </div>
+
+      <form id="analyze-form" class="search-form">
+        <div class="input-wrapper">
+          <span class="input-link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+          </span>
+          <input
+            type="text"
+            id="url-input"
+            placeholder="YouTube video, Shorts veya oynatma listesi linkini yapıştır..."
+            required
+            autocomplete="off"
+          />
+          <button type="button" id="paste-btn" class="ghost-btn" title="Panodan Yapıştır">
+            Yapıştır
+          </button>
+        </div>
+        <button type="submit" id="analyze-btn" class="primary-btn">
+          <span class="btn-text">Analiz Et</span>
+          <span class="spinner hidden" id="analyze-spinner"></span>
+        </button>
+      </form>
+
+      <div class="panel-hint-bar">
+        <span class="hint-label">Desteklenen Bağlantılar:</span>
+        <span id="panel-url-hint" class="hint-examples">youtube.com/watch?v=... • youtu.be/... • youtube.com/shorts/...</span>
+      </div>
+
+      <div id="error-box" class="error-box hidden"></div>
+    </section>
+
+    <!-- Analiz Sonucu Kartı -->
+    <section id="result-section" class="card result-card hidden">
+      <div class="media-header">
+        <div class="thumb-wrap">
+          <img id="media-thumb" src="" alt="Önizleme" />
+          <span id="media-duration" class="duration-badge">0:00</span>
+        </div>
+        <div class="media-meta">
+          <div class="pill" id="media-type-pill">Tekil Video</div>
+          <h2 id="media-title">Video Başlığı</h2>
+          <p id="media-uploader" class="uploader">Kanal Adı</p>
+
+          <div class="controls-row">
+            <div class="format-toggle" role="group" aria-label="Format Seçimi">
+              <button type="button" class="toggle-btn active" data-format="mp4">MP4 (Video)</button>
+              <button type="button" class="toggle-btn" data-format="mp3">MP3 (Ses)</button>
+              <button type="button" id="jpg-format-btn" class="toggle-btn hidden" data-format="jpg">JPG (Fotoğraf)</button>
+            </div>
+
+            <select id="quality-select" class="quality-select"></select>
+
+            <button type="button" id="download-btn" class="primary-btn download-action-btn">
+              İndirmeyi Başlat
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Playlist / Karusel Listesi -->
+      <div id="playlist-container" class="playlist-container hidden">
+        <div class="playlist-toolbar">
+          <span id="playlist-count-text">0 öğe seçildi</span>
+          <div class="playlist-actions">
+            <button type="button" id="select-pp-btn" class="small-btn hidden">Sadece PP Seç</button>
+            <button type="button" id="select-all-btn" class="small-btn">Tümünü Seç</button>
+            <button type="button" id="deselect-all-btn" class="small-btn">Temizle</button>
+          </div>
+        </div>
+        <div id="playlist-items" class="playlist-items"></div>
+      </div>
+    </section>
+
+    <!-- İlerleme Durumu -->
+    <section id="progress-section" class="card progress-card hidden">
+      <div class="progress-top">
+        <div>
+          <p id="progress-status" class="progress-status">Hazırlanıyor...</p>
+          <p id="progress-title" class="progress-title"></p>
+        </div>
+        <span id="progress-percent" class="progress-percent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+      </div>
+      <div class="progress-meta">
+        <span id="progress-stats">Hız: - | Kalan: -</span>
+        <span id="progress-items-count"></span>
+      </div>
+      <div id="download-ready-box" class="ready-box hidden">
+        <span>İndirme tamamlandı! Otomatik başlamadıysa:</span>
+        <a id="manual-download-link" href="#" class="small-btn accent-link">Dosyayı Kaydet</a>
+      </div>
+    </section>
+
+    <!-- Son İndirilenler -->
+    <section id="history-section" class="card history-card hidden">
+      <div class="history-header">
+        <h3>Son İndirilenler</h3>
+        <button type="button" id="clear-history-btn" class="small-btn">Geçmişi Temizle</button>
+      </div>
+      <ul id="history-list" class="history-list"></ul>
+    </section>
+
+    <footer class="footer">
+      <p>PureTube &bull; YouTube, TikTok, Instagram ve X için yüksek hızlı medya stüdyosu.</p>
+      <button type="button" id="native-update-btn" class="small-btn hidden" style="margin-top: 10px;">
+        İndirme Motorunu Güncelle (yt-dlp)
+      </button>
+    </footer>
+  </main>
+
+  <script src="/static/app.js?v=1.9.2"></script>
+</body>
+</html>
