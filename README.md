@@ -25,6 +25,10 @@
 | :---: | :---: | :---: |
 | ![TikTok Studio](screenshots/tiktok-studio.jpg) | ![Instagram Studio](screenshots/instagram-studio.jpg) | ![X Studio](screenshots/x-studio.jpg) |
 
+| Android App — YouTube | Android App — Instagram |
+| :---: | :---: |
+| <img src="screenshots/android-youtube.jpg" width="320" alt="Android YouTube Studio" /> | <img src="screenshots/android-instagram.jpg" width="320" alt="Android Instagram Studio" /> |
+
 ---
 
 ## ✨ Features
